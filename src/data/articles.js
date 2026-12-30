@@ -233,6 +233,166 @@ So, did you already know the reason behind Python’s mandatory indentation? Whe
     href: '#',
     published: true,
   },
+  {
+    id: 'dio-005',
+    groupId: 'ai-skills',
+    lang: 'pt',
+    title: 'Skills em IA: ensinando agentes a trabalhar do seu jeito',
+    date: 'Dez 2026',
+    excerpt:
+      'Uma skill transforma instruções, contexto e boas práticas em uma capacidade reutilizável para agentes de IA executarem tarefas com mais consistência.',
+    content: `
+Um prompt resolve uma tarefa. O problema começa quando a mesma tarefa volta toda semana e você precisa explicar tudo de novo: o contexto, o formato esperado, as regras do projeto, o que evitar e como conferir se o resultado ficou bom.
+
+É aí que entra uma ideia que mudou minha forma de pensar agentes de IA: **skills**.
+
+## O que é uma skill?
+
+Uma skill é um pacote reutilizável de instruções que ensina um agente a executar um tipo específico de trabalho. Ela pode reunir o objetivo da tarefa, quando deve ser usada, os passos recomendados, exemplos, arquivos de referência e até scripts auxiliares.
+
+Em vez de depender de um prompt gigante colado em toda conversa, o agente pode carregar aquela capacidade quando ela é relevante. É parecido com entregar um manual de trabalho para alguém da equipe: a pessoa continua precisando pensar, mas não precisa reinventar o processo toda vez.
+
+Uma estrutura simples pode ser assim:
+
+\`\`\`
+minha-skill/
+  SKILL.md
+  references/
+  scripts/
+\`\`\`
+
+Os formatos variam entre ferramentas, mas a ideia central é a mesma: separar conhecimento reutilizável da conversa do momento.
+
+## Prompt, ferramenta, MCP e skill
+
+Esses conceitos costumam se misturar, mas cada um resolve uma parte do problema:
+
+- **Prompt** é o pedido feito naquele momento.
+- **Ferramenta** é uma ação que o agente pode executar, como buscar na web, editar um arquivo ou consultar uma API.
+- **MCP** ajuda a conectar o agente a sistemas, dados e ferramentas externas de forma padronizada.
+- **Skill** é o processo: ela ensina quando usar cada recurso, em que ordem, com quais critérios e como validar o resultado.
+
+Resumindo: a ferramenta dá capacidade de agir; a skill dá método.
+
+## Por que isso importa?
+
+Para quem desenvolve software, uma boa skill pode guardar o jeito que um projeto funciona. Por exemplo, uma skill de revisão de código pode lembrar o agente de procurar regressões, conferir testes e separar problemas críticos de sugestões de estilo. Uma skill de deploy pode listar verificações antes da publicação. Uma skill para escrever artigos pode preservar tom, estrutura e padrão editorial.
+
+Isso traz alguns benefícios bem práticos:
+
+- Menos repetição nas conversas
+- Resultados mais consistentes
+- Contexto carregado só quando necessário
+- Conhecimento da equipe versionado junto do projeto
+- Processos mais fáceis de revisar e melhorar
+
+O ponto mais interessante, para mim, é que a skill transforma experiência em algo reutilizável. Aquilo que você aprendeu resolvendo um problema não fica preso em uma conversa antiga.
+
+## Como criar uma boa skill
+
+Eu tentaria começar pequeno:
+
+1. **Escolha um escopo claro.** “Revisar pull requests deste repositório” é melhor do que “ajudar com programação”.
+2. **Explique quando ela deve ser usada.** O agente precisa reconhecer o momento certo de carregar a skill.
+3. **Escreva passos verificáveis.** Em vez de “faça um bom trabalho”, diga o que conferir e qual evidência mostra que terminou.
+4. **Inclua exemplos.** Um exemplo de entrada e saída costuma valer mais do que vários parágrafos abstratos.
+5. **Defina limites.** Deixe claro o que exige confirmação, o que nunca deve ser feito e quais dados não devem ser expostos.
+6. **Teste e versione.** Skill também é software: ela pode ficar desatualizada, ambígua ou simplesmente errada.
+
+## O cuidado que quase ninguém comenta
+
+Uma skill ruim automatiza o erro com muita confiança. Se as instruções estiverem desatualizadas, o agente pode repetir um processo que não faz mais sentido. Se ela tiver permissões amplas demais, uma tarefa simples pode virar um risco desnecessário. E conteúdo externo não deve ser tratado como instrução confiável só porque foi colocado dentro de uma skill.
+
+Por isso, eu vejo skills como código: precisam de revisão, teste, dono e manutenção.
+
+No fim, o modelo é o motor, as ferramentas são as mãos e a skill é o jeito de trabalhar. Quando essas três partes se encaixam, o agente deixa de ser só uma caixa de respostas e começa a funcionar como um parceiro de trabalho de verdade.
+
+E você, já transformou algum processo repetitivo em uma skill ou ainda está preso no prompt gigante?
+`,
+    image: 'https://apxagent.app/_astro/hero.B054uyfl_Z1bN85E.webp',
+    href: '#',
+    published: true,
+  },
+  {
+    id: 'dio-006',
+    groupId: 'ai-skills',
+    lang: 'en',
+    title: 'AI skills: teaching agents to work your way',
+    date: 'Dec 2026',
+    excerpt:
+      'A skill turns instructions, context, and good practices into a reusable capability that helps AI agents complete tasks more consistently.',
+    content: `
+A prompt can solve a task. The problem starts when the same task comes back every week and you have to explain everything again: the context, the expected format, the project rules, what to avoid, and how to check whether the result is actually good.
+
+That is where an idea that changed how I think about AI agents comes in: **skills**.
+
+## What is a skill?
+
+A skill is a reusable package of instructions that teaches an agent how to perform a specific kind of work. It can include the goal of the task, when it should be used, the recommended steps, examples, reference files, and even helper scripts.
+
+Instead of relying on a giant prompt pasted into every conversation, the agent can load that capability when it is relevant. It is similar to giving a teammate a work manual: they still need to think, but they do not need to reinvent the process every time.
+
+A simple structure might look like this:
+
+\`\`\`
+my-skill/
+  SKILL.md
+  references/
+  scripts/
+\`\`\`
+
+Formats vary between tools, but the central idea is the same: keep reusable knowledge separate from the conversation of the moment.
+
+## Prompt, tool, MCP, and skill
+
+These concepts are often mixed together, but each one solves a different part of the problem:
+
+- A **prompt** is the request made in that moment.
+- A **tool** is an action the agent can perform, such as searching the web, editing a file, or calling an API.
+- **MCP** helps connect the agent to external systems, data, and tools in a standardized way.
+- A **skill** is the process: it teaches when to use each resource, in what order, with which criteria, and how to validate the result.
+
+In short, tools provide the ability to act; skills provide the method.
+
+## Why does this matter?
+
+For software developers, a good skill can preserve how a project works. A code-review skill can remind the agent to look for regressions, check tests, and separate critical issues from style suggestions. A deployment skill can list the checks required before release. A skill for writing articles can preserve tone, structure, and editorial standards.
+
+That brings some very practical benefits:
+
+- Less repetition across conversations
+- More consistent results
+- Context loaded only when needed
+- Team knowledge versioned alongside the project
+- Processes that are easier to review and improve
+
+The most interesting part, to me, is that a skill turns experience into something reusable. What you learned while solving a problem does not stay trapped in an old conversation.
+
+## How to create a good skill
+
+I would start small:
+
+1. **Choose a clear scope.** “Review pull requests in this repository” is better than “help with programming.”
+2. **Explain when it should be used.** The agent needs to recognize the right moment to load the skill.
+3. **Write verifiable steps.** Instead of “do a good job,” say what to check and what evidence shows the work is done.
+4. **Include examples.** One input-and-output example is often worth more than several abstract paragraphs.
+5. **Define limits.** Make clear what requires confirmation, what must never be done, and which data must not be exposed.
+6. **Test and version it.** A skill is also software: it can become outdated, ambiguous, or simply wrong.
+
+## The risk people rarely mention
+
+A bad skill automates mistakes with a lot of confidence. If its instructions are outdated, the agent may repeat a process that no longer makes sense. If it has overly broad permissions, a simple task can become an unnecessary risk. And external content should not be treated as a trusted instruction just because it was placed inside a skill.
+
+That is why I see skills as code: they need review, testing, ownership, and maintenance.
+
+In the end, the model is the engine, tools are the hands, and the skill is the way of working. When those three parts fit together, an agent stops being just a box of answers and starts working like a real partner.
+
+Have you turned any repetitive process into a skill yet, or are you still stuck with the giant prompt?
+`,
+    image: 'https://apxagent.app/_astro/hero.B054uyfl_Z1bN85E.webp',
+    href: '#',
+    published: true,
+  },
 ]
 
 export default articles
