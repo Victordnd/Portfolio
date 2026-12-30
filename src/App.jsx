@@ -160,6 +160,44 @@ const content = {
   },
 }
 
+const articleMonths = {
+  jan: 0,
+  fev: 1,
+  feb: 1,
+  mar: 2,
+  abr: 3,
+  apr: 3,
+  mai: 4,
+  may: 4,
+  jun: 5,
+  jul: 6,
+  ago: 7,
+  aug: 7,
+  set: 8,
+  sep: 8,
+  out: 9,
+  oct: 9,
+  nov: 10,
+  dez: 11,
+  dec: 11,
+}
+
+const parseArticleDate = (date) => {
+  const [monthLabel, yearLabel] = String(date || '').trim().split(/\s+/)
+  const month = articleMonths[monthLabel?.toLowerCase()]
+  const year = Number(yearLabel)
+
+  if (month === undefined || Number.isNaN(year)) return 0
+  return year * 12 + month
+}
+
+const getCarouselVisibleCount = () => {
+  if (typeof window === 'undefined') return 3
+  if (window.innerWidth <= 640) return 1
+  if (window.innerWidth <= 960) return 2
+  return 3
+}
+
 function App() {
   const [lang, setLang] = useState('pt')
   const [typed, setTyped] = useState('')
@@ -170,11 +208,19 @@ function App() {
     return params.get('article')
   })
   const [showNotice, setShowNotice] = useState(false)
+  const [visibleCount, setVisibleCount] = useState(getCarouselVisibleCount)
+  const [isCarouselPaused, setIsCarouselPaused] = useState(false)
 
   const t = useMemo(() => content[lang], [lang])
   const articles = useMemo(
     () =>
-      articlesData.filter((article) => article.lang === lang && article.published),
+      articlesData
+        .filter((article) => article.lang === lang && article.published)
+        .sort(
+          (a, b) =>
+            parseArticleDate(b.date) - parseArticleDate(a.date) ||
+            a.title.localeCompare(b.title),
+        ),
     [lang],
   )
   const activeArticle = useMemo(
@@ -182,22 +228,42 @@ function App() {
     [activeArticleId],
   )
 
-  const visibleCount = useMemo(() => {
-    if (articles.length === 0) {
-      return 0
-    }
-    return Math.min(3, articles.length)
-  }, [articles.length])
+  const maxStartIndex = Math.max(0, articles.length - visibleCount)
 
-  const visibleArticles = useMemo(() => {
-    if (articles.length === 0 || visibleCount === 0) {
-      return []
+  useEffect(() => {
+    const handleResize = () => setVisibleCount(getCarouselVisibleCount())
+    handleResize()
+    window.addEventListener('resize', handleResize)
+    return () => window.removeEventListener('resize', handleResize)
+  }, [])
+
+  useEffect(() => {
+    setStartIndex((current) => Math.min(current, maxStartIndex))
+  }, [maxStartIndex])
+
+  useEffect(() => {
+    if (
+      isCarouselPaused ||
+      activeArticleId ||
+      articles.length <= visibleCount ||
+      window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    ) {
+      return undefined
     }
-    return Array.from({ length: visibleCount }, (_, index) => {
-      const position = (startIndex + index) % articles.length
-      return articles[position]
-    })
-  }, [articles, startIndex, visibleCount])
+
+    const interval = setInterval(() => {
+      setStartIndex((current) => (current >= maxStartIndex ? 0 : current + 1))
+    }, 4500)
+
+    return () => clearInterval(interval)
+  }, [
+    activeArticleId,
+    articles.length,
+    isCarouselPaused,
+    maxStartIndex,
+    startIndex,
+    visibleCount,
+  ])
 
   useEffect(() => {
     let index = 0
@@ -269,15 +335,13 @@ function App() {
   }, [])
 
   const handlePrev = () => {
-    if (articles.length === 0) return
-    setStartIndex((current) =>
-      (current - 1 + articles.length) % articles.length,
-    )
+    if (maxStartIndex === 0) return
+    setStartIndex((current) => (current <= 0 ? maxStartIndex : current - 1))
   }
 
   const handleNext = () => {
-    if (articles.length === 0) return
-    setStartIndex((current) => (current + 1) % articles.length)
+    if (maxStartIndex === 0) return
+    setStartIndex((current) => (current >= maxStartIndex ? 0 : current + 1))
   }
 
   const renderInline = (text) => {
@@ -623,9 +687,22 @@ function App() {
               {articles.length === 0 ? (
                 <p className="articles-empty">{t.emptyArticles}</p>
               ) : (
-                <div className="articles-carousel">
-                  <div className="carousel-track">
-                    {visibleArticles.map((item) => (
+                <div
+                  className="articles-carousel"
+                  onMouseEnter={() => setIsCarouselPaused(true)}
+                  onMouseLeave={() => setIsCarouselPaused(false)}
+                  onFocus={() => setIsCarouselPaused(true)}
+                  onBlur={() => setIsCarouselPaused(false)}
+                >
+                  <div className="carousel-viewport">
+                    <div
+                      className="carousel-track"
+                      style={{
+                        '--carousel-index': startIndex,
+                        '--carousel-visible': visibleCount,
+                      }}
+                    >
+                      {articles.map((item) => (
                       <article key={item.id} className="card article-card">
                         <div className="article-media">
                           {item.image ? (
@@ -646,8 +723,9 @@ function App() {
                             {t.articles.readLabel}
                           </button>
                         </div>
-                      </article>
-                    ))}
+                        </article>
+                      ))}
+                    </div>
                   </div>
                   <div className="carousel-controls">
                     <button type="button" onClick={handlePrev}>

@@ -359,8 +359,14 @@ main {
 
 .article-card {
   justify-content: flex-start;
-  min-width: 260px;
-  max-width: 320px;
+  flex: 0 0
+    calc(
+      (100% - (var(--carousel-visible, 3) - 1) * 16px) /
+        var(--carousel-visible, 3)
+    );
+  min-width: 0;
+  max-width: none;
+  box-sizing: border-box;
   gap: 14px;
 }
 
@@ -379,11 +385,29 @@ main {
   border: 1px solid rgba(255, 255, 255, 0.06);
 }
 
+.carousel-viewport {
+  overflow: hidden;
+}
+
 .carousel-track {
   display: flex;
   gap: 16px;
-  flex-wrap: wrap;
-  justify-content: center;
+  flex-wrap: nowrap;
+  justify-content: flex-start;
+  transform: translateX(
+    calc(
+      var(--carousel-index, 0) * -1 * (100% + 16px) /
+        var(--carousel-visible, 3)
+    )
+  );
+  transition: transform 0.55s ease;
+  will-change: transform;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .carousel-track {
+    transition: none;
+  }
 }
 
 .article-media {
@@ -635,6 +659,6 @@ main {
   }
 
   .article-card {
-    min-width: 240px;
+    min-width: 0;
   }
 }
